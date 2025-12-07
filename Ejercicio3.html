@@ -1,0 +1,45 @@
+<!-- problema3.html
+     Solución problema 3: pide al usuario un ID y muestra en consola el nombre (name) del Pokémon.
+     Colaboré con: ChatGPT (IA)
+-->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Problema 3 - Obtener nombre por ID</title>
+</head>
+<body>
+  <h3>Problema 3 - Abrir la consola del navegador (F12) y pulsa el botón</h3>
+  <button id="btn-pedir-id">Pedir ID y mostrar nombre</button>
+
+  <script>
+    // Colaboración: ChatGPT
+    const button = document.getElementById('btn-pedir-id');
+
+    button.addEventListener('click', async () => {
+      // Pedir al usuario un ID (número o nombre válido)
+      const userInput = prompt("Ingresa el ID o nombre del Pokémon (ej. 25 o pikachu):");
+      if (!userInput) {
+        console.log("No se ingresó ningún ID.");
+        return;
+      }
+
+      const pokemonId = userInput.trim().toLowerCase();
+      const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(pokemonId)}`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          console.error(`Error en la solicitud (código ${res.status}). Pokémon no encontrado.`);
+          return;
+        }
+        const data = await res.json();
+        console.log("Nombre del Pokémon:", data.name);
+      } catch (error) {
+        console.error("Error de red o inesperado:", error);
+      }
+    });
+  </script>
+</body>
+</html>
+

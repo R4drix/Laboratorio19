@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="anterior()">Anterior</button>
+  <button onclick="siguiente()">Siguiente</button>
+  <div id="cards"></div>
+
+  <script>
+    let pokemones = [];
+    let indice = 0;
+
+    async function cargar() {
+      for (let i = 1; i <= 12; i++) {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${i}`);
+        const data = await res.json();
+        pokemones.push(data);
+      }
+      mostrar();
+    }
+
+    function mostrar() {
+      const cont = document.getElementById("cards");
+      cont.innerHTML = "";
+      for (let i = indice; i < indice + 3; i++) {
+        const p = pokemones[i];
+        cont.innerHTML += `
+          <div style="border:1px solid black; margin:10px; padding:10px">
+            <img src="${p.sprites.front_default}">
+            <h3>${p.name}</h3>
+            <p>ID: ${p.id}</p>
+          </div>
+        `;
+      }
+    }
+
+    function siguiente() {
+      if (indice + 3 < pokemones.length) indice += 3;
+      mostrar();
+    }
+
+    function anterior() {
+      if (indice - 3 >= 0) indice -= 3;
+      mostrar();
+    }
+
+    cargar();
+  </script>
+</body>
+</html>

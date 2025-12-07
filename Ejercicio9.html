@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buscador Pokémon</title>
+</head>
+<body>
+  <input id="pokeId" placeholder="ID de Pokémon">
+  <button onclick="buscar()">Buscar</button>
+  <div id="resultado"></div>
+
+  <script>
+    async function buscar() {
+      const id = document.getElementById("pokeId").value;
+      const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+      const data = await res.json();
+
+      document.getElementById("resultado").innerHTML = `
+        <img src="${data.sprites.front_default}">
+        <h3>${data.name}</h3>
+        <p>ID: ${data.id}</p>
+        <p>Peso: ${data.weight}</p>
+        <p>Altura: ${data.height}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
